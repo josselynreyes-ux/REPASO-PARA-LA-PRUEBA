@@ -70,3 +70,48 @@ Climood ofrece a los jóvenes una manera sencilla y rápida de descubrir activid
 La innovación preliminar de Climood consiste en transformar los datos obtenidos de una API climática en recomendaciones de actividades recreativas mediante una lógica propia. La aplicación no se limitará a mostrar información meteorológica, sino que interpretará las condiciones climáticas para seleccionar actividades y proporcionar consejos relacionados con ellas.
 
 De esta manera, Climood utilizará el clima como una oportunidad para motivar a los usuarios a desconectarse de las pantallas, salir de la rutina y reconectar son su entorno.
+
+## 8. Objetivos
+
+### 8.1. Objetivo general
+
+Desarrollar una aplicación móvil mediante Flutter y Dart que analice las condiciones climáticas de la ubicación del usuario para recomendar actividades recreativas y consejos preventivos, fomentando el buen uso del tiempo libre y la desconexión.
+
+### 8.2. Objetivos específicos
+
+- Integrar una API meteorológica y la geolocalización del dispositivo para obtener las condiciones climáticas actuales del usuario.
+
+- Implementar reglas de negocio propias que transformen los datos meteorológicos en recomendaciones de actividades y consejos preventivos.
+
+## 9. Diseño Funcional
+
+# funcionalidades principales
+
+- Obtención automática de la ubicación del usuario.
+- Consulta de las condiciones climáticas actuales mediante una API externa.
+- Recomendación de actividades recreativas según las condiciones climáticas.
+- Generación de consejos preventivos.
+- Actualización de la información meteorológica y las recomendaciones.
+- Gestión de errores de conexión, ubicación y permisos.
+
+### 9.1. Pantallas de la aplicación
+
+| Pantalla | Descripción |
+| :--- | :--- |
+| **Inicio** | Mostrará la temperatura, condición meteorológica e índice UV de la ubicación actual del usuario. Permitirá actualizar la información climática. |
+| **Actividades** | Presentará un listado de actividades recreativas recomendadas según la clasificación climática obtenida. |
+| **Consejos** | Mostrará sugerencias preventivas relacionadas con las condiciones meteorológicas actuales. |
+
+10. Reglas de negocio
+
+Climood analizará la temperatura, la condición meteorológica actual y el índice UV obtenidos de una API externa para generar recomendaciones mediante condiciones previamente definidas
+
+### 10.1. Clasificación climática
+
+| Categoría | Condición |
+| :--- | :--- |
+| **Clima frío** | Temperatura inferior a 15 °C. |
+| **Clima agradable** | Temperatura igual o superior a 15 °C e inferior a 25 °C. |
+| **Clima caluroso** | Temperatura igual o superior a 25 °C. |
+| **Clima lluvioso** | Presencia de lluvia o tormenta. |
+
