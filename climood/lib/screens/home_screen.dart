@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/weather.dart';
+import '../logic/recommendation_logic.dart';
 
 class HomeScreen extends StatelessWidget {
   final Weather weather;
@@ -26,7 +27,9 @@ class HomeScreen extends StatelessWidget {
             '${weather.temperature} °C',
             style: const TextStyle(fontSize: 48),
           ),
-          Text('Código climático: ${weather.weatherCode}'),
+          Text(
+            RecommendationLogic.getWeatherDescription(weather.weatherCode),
+          ),
           Text('Índice UV: ${weather.uvIndex}'),
           const SizedBox(height: 20),
           ElevatedButton(

@@ -3,6 +3,8 @@ import 'models/weather.dart';
 import 'services/location_service.dart';
 import 'services/weather_service.dart';
 import 'screens/home_screen.dart';
+import 'screens/activities_screen.dart';
+import 'screens/tips_screen.dart';
 
 void main() {
   runApp(const ClimoodApp());
@@ -35,6 +37,7 @@ class _MainScreenState extends State<MainScreen> {
   Weather? weather;
   bool isLoading = true;
   String? error;
+  int selectedIndex = 0;
 
   @override
   void initState() {
@@ -79,6 +82,20 @@ class _MainScreenState extends State<MainScreen> {
     }
   }
 
+// tener la pantalla seleccionada
+Widget getSelectedScreen() {
+  final screens = [
+    HomeScreen(
+      weather: weather!,
+      onRefresh: loadWeather,
+    ),
+    ActivitiesScreen(weather: weather!),
+    TipsScreen(weather: weather!),
+  ];
+
+  return screens[selectedIndex];
+}
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -109,10 +126,29 @@ class _MainScreenState extends State<MainScreen> {
                     ),
                   ),
                 )
-              : HomeScreen(
-                  weather: weather!,
-                  onRefresh: loadWeather,
-                ),
+              : getSelectedScreen(),
+              bottomNavigationBar: BottomNavigationBar(
+                currentIndex: selectedIndex,
+                onTap: (index) {
+                  setState(() {
+                    selectedIndex = index;
+                  });
+                },
+                items: const [
+                  BottomNavigationBarItem(
+                    icon: Icon(Icons.home),
+                    label: 'Inicio',
+                  ),
+                  BottomNavigationBarItem(
+                    icon: Icon(Icons.directions_walk),
+                    label: 'Actividades',
+                  ),
+                  BottomNavigationBarItem(
+                    icon: Icon(Icons.lightbulb_outline),
+                    label: 'Consejos',
+                  ),
+              ],
+        ),
     );
   }
 }
