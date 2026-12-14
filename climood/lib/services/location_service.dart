@@ -1,4 +1,5 @@
 import 'package:geolocator/geolocator.dart';
+import 'dart:async';
 
 class LocationService {
   Future<Position> getLocation() async {
@@ -23,13 +24,17 @@ class LocationService {
     if (permission == LocationPermission.deniedForever) {
       throw Exception('Habilita el permiso de ubicación desde los ajustes.');
     }
-
-    // obtener las coordenadas actuales
-    return await Geolocator.getCurrentPosition(
-      locationSettings: const LocationSettings(
-        accuracy: LocationAccuracy.medium,
-        timeLimit: Duration(seconds: 20),
-      ),
-    );
+    
+    // Obtiene las coordenadas actuales
+    try {
+      return await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.medium,
+          timeLimit: Duration(seconds: 20),
+        ),
+      );
+    } on TimeoutException {
+      throw Exception('No se pudo obtener la ubicación. Intenta nuevamente.');
+    }
   }
 }
