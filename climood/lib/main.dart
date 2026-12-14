@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'theme/app_colors.dart';
 import 'models/weather.dart';
 import 'services/location_service.dart';
 import 'services/weather_service.dart';
@@ -15,10 +16,37 @@ class ClimoodApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Climood',
-      home: MainScreen(),
+      theme: ThemeData(
+        useMaterial3: true,
+        scaffoldBackgroundColor: AppColors.background,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: AppColors.green,
+          primary: AppColors.greenDark,
+          secondary: AppColors.purple,
+        ),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: AppColors.background,
+          foregroundColor: AppColors.purple,
+          centerTitle: true,
+          titleTextStyle: TextStyle(
+            fontSize: 26,
+            fontWeight: FontWeight.bold,
+            color: AppColors.purple,
+          ),
+        ),
+        bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+          backgroundColor: AppColors.purplePastel,
+          selectedItemColor: AppColors.purpleDark,
+          unselectedItemColor: Colors.grey,
+          selectedLabelStyle: TextStyle(fontSize: 13),
+          unselectedLabelStyle: TextStyle(fontSize: 12),
+          type: BottomNavigationBarType.fixed,
+        ),
+      ),
+      home: const MainScreen(),
     );
   }
 }
