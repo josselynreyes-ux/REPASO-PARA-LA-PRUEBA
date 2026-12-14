@@ -1,0 +1,1 @@
+// aplicar las recomendaciones de acuerdo al clima

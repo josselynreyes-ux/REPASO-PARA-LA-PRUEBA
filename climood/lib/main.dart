@@ -53,7 +53,9 @@ class _MainScreenState extends State<MainScreen> {
       final position = await locationService.getLocation();
 
       final result = await weatherService.getWeather(
+        // latitud 
         position.latitude,
+        // longitud
         position.longitude,
       );
 
