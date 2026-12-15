@@ -414,5 +414,5 @@ https://github.com/josselynreyes-ux/REPASO-PARA-LA-PRUEBA
 
 ### 21.3. Video demostrativo
 
-[Visualizar video demostrativo](ENLACE_DEL_VIDEO)
+[Visualizar video demostrativo](https://youtu.be/hl1BrLOvp7w?si=Y4H6z9LCmtgKOKAV)
 
