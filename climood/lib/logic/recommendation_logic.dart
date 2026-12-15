@@ -56,22 +56,67 @@ class RecommendationLogic {
   static List<String> getTips(Weather weather) {
     List<String> tips = [];
 
-    if (weather.temperature < 15) {
-      tips.add('Utilizar ropa abrigada');
-    } else if (weather.temperature < 25) {
-      tips.add('Utilizar ropa cómoda');
-    } else {
-      tips.add('Mantenerse hidratado y buscar lugares frescos');
+    // Consejos para tormentas
+    if (isStorm(weather.weatherCode)) {
+      tips.addAll([
+        'Permanecer en espacios cerrados y seguros',
+        'Evitar actividades al aire libre',
+        'Mantenerse alejado de ventanas',
+        'Evitar refugiarse debajo de árboles',
+        'Consultar las alertas meteorológicas oficiales',
+      ]);
     }
 
-    if (isStorm(weather.weatherCode)) {
-      tips.add('Permanecer en espacios cerrados y seguros');
-    } else if (isRainy(weather.weatherCode)) {
-      tips.add('Llevar paraguas o impermeable si necesitas salir');
+    // Consejos para clima lluvioso
+    else if (isRainy(weather.weatherCode)) {
+      tips.addAll([
+        'Llevar paraguas o impermeable si necesitas salir',
+        'Utilizar calzado antideslizante',
+        'Evitar caminar por zonas inundadas',
+        'Tener precaución en superficies mojadas',
+        'Utilizar ropa que proteja de la humedad',
+      ]);
+    }
+
+    // Consejos para clima frío
+    else if (weather.temperature < 15) {
+      tips.addAll([
+        'Utilizar ropa abrigada',
+        'Consumir bebidas calientes',
+        'Evitar la exposición prolongada al frío',
+        'Proteger las manos y el cuello del frío',
+        'Mantenerse en espacios con temperatura agradable',
+      ]);
+    }
+
+    // Consejos para clima agradable
+    else if (weather.temperature < 25) {
+      tips.addAll([
+        'Utilizar ropa cómoda',
+        'Mantenerse hidratado durante el día',
+        'Utilizar calzado adecuado para caminar',
+        'Llevar una chaqueta ligera si vas a salir',
+        'Realizar descansos durante las actividades físicas',
+      ]);
+    }
+
+    // Consejos para clima caluroso
+    else {
+      tips.addAll([
+        'Mantenerse hidratado y buscar lugares frescos',
+        'Utilizar ropa ligera y transpirable',
+        'Evitar actividades físicas intensas bajo el sol',
+        'Permanecer en espacios ventilados',
+        'Realizar descansos frecuentes en lugares frescos',
+      ]);
     }
 
     if (weather.uvIndex >= 3) {
-      tips.add('Utilizar protector solar si existe exposición al sol');
+      tips.addAll([
+        'Utilizar protector solar si existe exposición al sol',
+        'Utilizar gafas de sol con protección UV',
+        'Buscar sombra y evitar la exposición prolongada al sol',
+      ]);
     }
 
     return tips;
