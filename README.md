@@ -341,7 +341,7 @@ Solicitud del permiso de ubicación para obtener las coordenadas del dispositivo
 
 *Permiso de ubicación denegado*
 
-<img src="evidencias/ubicacionDenegada.png" width="250">
+<img src="climood/evidencias/ubicacionDenegada.png" width="250">
 
 *Ubicación desactivada*
 
