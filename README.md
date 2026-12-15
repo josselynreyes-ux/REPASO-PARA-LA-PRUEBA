@@ -299,5 +299,120 @@ flutter test
 
 ### 15.3. Validación en dispositivo físico
 
-La aplicación fue probada en un dispositivo Android físico. Se generó e instaló el APK actualizado, comprobando su funcionamiento fuera del entorno de desarrollo.
+La aplicación fue probada en un dispositivo Android. Se generó e instaló el APK, comprobando su funcionamiento fuera del entorno de desarrollo.
+
+## 16. Evidencias de funcionamiento
+
+### 16.1. Pantalla de inicio
+
+Visualización de la temperatura, condición meteorológica, clasificación climática e índice UV.
+
+<img src="evidencias/inicio.png" width="250">
+
+### 16.2. Pantalla de actividades
+
+Visualización de las actividades recreativas recomendadas según las condiciones climáticas.
+
+<img src="evidencias/actividades.png" width="250">
+
+### 16.3. Pantalla de consejos
+
+Visualización de los consejos preventivos generados mediante las reglas de negocio.
+
+<img src="evidencias/consejos.png" width="250">
+
+### 16.4. Actualización del clima
+
+Comprobación de la actualización de los datos meteorológicos.
+
+<img src="evidencias/climaActualizado.png" width="250">
+
+### 16.5. Permisos de ubicación
+
+Solicitud del permiso de ubicación para obtener las coordenadas del dispositivo.
+
+<img src="evidencias/permisoUbicacion.png" width="250">
+
+### 16.6. Manejo de errores
+
+*Error de conexión a Internet*
+
+<img src="evidencias/sinConexion.png" width="250">
+
+*Permiso de ubicación denegado*
+
+<img src="evidencias/ubicacionDenegada.png" width="250">
+
+*Ubicación desactivada*
+
+<img src="evidencias/ubicacionDesactivada.png" width="250">
+### 16.7. Pruebas automatizadas
+
+Ejecución satisfactoria de las cinco pruebas automatizadas mediante Flutter Test.
+
+<img src="evidencias/pruebas.png" width="600">
+
+## 17. Uso responsable de inteligencia artificial
+
+Durante el desarrollo de Climood se utilizó ChatGPT como herramienta de apoyo para el análisis de alternativas, implementación de funcionalidades y resolución de errores.
+
+| Consulta o problema | Evaluación de la propuesta | Decisión | Validación |
+| :--- | :--- | :--- | :--- |
+| Definir los datos meteorológicos necesarios. | Se consideraron diferentes variables, como temperatura, viento, probabilidad de lluvia e índice UV. | Se modificó la propuesta, utilizando únicamente temperatura, condición meteorológica e índice UV. | Consulta exitosa a Open-Meteo y visualización de los datos en la aplicación. |
+| Implementar las reglas de negocio. | Se propuso clasificar las condiciones climáticas por ciudad y elección del usuario para visualizar el clima con temperatura y códigos meteorológicos. | Se propuso solamente la ubicación actual mediante longitud y latitud, además clasificar las condiciones climáticas mediante rangos de temperatura y códigos meteorológicos. | Ejecución satisfactoria de las pruebas automatizadas. |
+| Mejorar los consejos preventivos. | La implementación inicial proporcionaba pocos consejos para cada condición climática. | Se modificó la lógica para proporcionar cinco consejos por condición y tres adicionales según el índice UV. | Comprobación del funcionamiento de la aplicación y generación del APK actualizado. |
+
+## 18. Responsabilidades y aportes individuales
+
+Ambos integrantes participaron en el análisis del problema, selección de la propuesta, diseño, implementación y validación de Climood.
+
+| Integrante | Evidencia |
+| :--- | :--- |
+| Justin Paladines | Archivos y commits correspondientes. |
+| Josselyn Reyes | Archivos y commits correspondientes. |
+
+## 19. Limitaciones y mejoras futuras
+
+### 19.1. Limitaciones
+
+- Dependencia de la conexión a Internet y disponibilidad de la API meteorológica.
+- Dependencia de los permisos de ubicación del dispositivo.
+- Actividades y consejos previamente definidos dentro del código.
+- Ausencia de personalización según los intereses del usuario.
+
+### 19.2. Mejoras futuras
+
+- Incorporar pronósticos meteorológicos para planificar actividades con anticipación.
+- Permitir la selección manual de una ubicación.
+- Personalizar las recomendaciones según los intereses del usuario.
+- Permitir guardar actividades favoritas.
+
+## 20. Reflexión y aprendizajes
+
+Durante el desarrollo de Climood se presentaron dificultades relacionadas con la configuración del entorno de Flutter, la integración de servicios y la generación del APK
+
+Se descartaron alternativas, como incorporar inteligencia artificial para generar recomendaciones o utilizar una base de datos para almacenar las actividades.
+
+El desarrollo permitió reforzar los siguientes conocimientos:
+
+- Desarrollo de interfaces mediante widgets de Flutter.
+- Navegación entre pantallas.
+- Consumo de APIs y procesamiento de datos JSON.
+- Geolocalización y gestión de permisos.
+- Implementación de reglas de negocio y pruebas automatizadas.
+- Trabajo colaborativo mediante Git y GitHub.
+- Generación e instalación de aplicaciones Android.
+
+## 21. Entregables
+### 21.1. Repositorio GitHub
+
+https://github.com/josselynreyes-ux/REPASO-PARA-LA-PRUEBA
+
+### 21.2. APK de Climood
+
+[Descargar APK](https://github.com/josselynreyes-ux/REPASO-PARA-LA-PRUEBA/blob/main/Climood_Original.zip)
+
+### 21.3. Video demostrativo
+
+[Visualizar video demostrativo](ENLACE_DEL_VIDEO)
 
