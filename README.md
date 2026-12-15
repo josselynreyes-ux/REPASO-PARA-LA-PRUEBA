@@ -307,37 +307,37 @@ La aplicación fue probada en un dispositivo Android. Se generó e instaló el A
 
 Visualización de la temperatura, condición meteorológica, clasificación climática e índice UV.
 
-<img src="evidencias/inicio.png" width="250">
+<img src="climood/evidencias/inicio.png" width="250">
 
 ### 16.2. Pantalla de actividades
 
 Visualización de las actividades recreativas recomendadas según las condiciones climáticas.
 
-<img src="evidencias/actividades.png" width="250">
+<img src="climood/evidencias/actividades.png" width="250">
 
 ### 16.3. Pantalla de consejos
 
 Visualización de los consejos preventivos generados mediante las reglas de negocio.
 
-<img src="evidencias/consejos.png" width="250">
+<img src="climood/evidencias/consejos.png" width="250">
 
 ### 16.4. Actualización del clima
 
 Comprobación de la actualización de los datos meteorológicos.
 
-<img src="evidencias/climaActualizado.png" width="250">
+<img src="climood/evidencias/climaActualizado.png" width="250">
 
 ### 16.5. Permisos de ubicación
 
 Solicitud del permiso de ubicación para obtener las coordenadas del dispositivo.
 
-<img src="evidencias/permisoUbicacion.png" width="250">
+<img src="climood/evidencias/permisoUbicacion.png" width="250">
 
 ### 16.6. Manejo de errores
 
 *Error de conexión a Internet*
 
-<img src="evidencias/sinConexion.png" width="250">
+<img src="climood/evidencias/sinConexion.png" width="250">
 
 *Permiso de ubicación denegado*
 
@@ -345,12 +345,12 @@ Solicitud del permiso de ubicación para obtener las coordenadas del dispositivo
 
 *Ubicación desactivada*
 
-<img src="evidencias/ubicacionDesactivada.png" width="250">
+<img src="climood/evidencias/ubicacionDesactivada.png" width="250">
 ### 16.7. Pruebas automatizadas
 
 Ejecución satisfactoria de las cinco pruebas automatizadas mediante Flutter Test.
 
-<img src="evidencias/pruebas.png" width="600">
+<img src="climood/evidencias/pruebas.png" width="600">
 
 ## 17. Uso responsable de inteligencia artificial
 
