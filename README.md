@@ -115,3 +115,189 @@ Climood analizará la temperatura, la condición meteorológica actual y el índ
 | **Clima caluroso** | Temperatura igual o superior a 25 °C. |
 | **Clima lluvioso** | Presencia de lluvia o tormenta. |
 
+### 10.2. Prioridad de las condiciones meteorológicas
+
+La presencia de lluvia o tormenta tiene prioridad sobre la temperatura, debido a que estas condiciones pueden limitar la realización de actividades al aire libre.
+
+### 10.3. Recomendación de actividades
+
+La aplicación selecciona un conjunto de actividades previamente definidas según la condición climática.
+
+| Categoría | Ejemplos de actividades |
+| :--- | :--- |
+| Clima frío | Preparar chocolate caliente, leer un libro y tejer. |
+| Clima agradable | Realizar un picnic, montar bicicleta y caminar por el parque. |
+| Clima caluroso | Preparar bebidas refrescantes, realizar juegos con agua y preparar ensaladas de frutas. |
+| Clima lluvioso | Escuchar el sonido de la lluvia, realizar juegos de mesa y practicar origami. |
+
+### 10.4. Consejos preventivos
+
+La aplicación proporciona un mínimo de cinco consejos preventivos según las condiciones climáticas.
+
+| Condición | Ejemplos de consejos |
+| :--- | :--- |
+| Clima frío | Utilizar ropa abrigada y evitar la exposición prolongada al frío. |
+| Clima agradable | Utilizar ropa cómoda y mantenerse hidratado. |
+| Clima caluroso | Utilizar ropa ligera y permanecer en espacios ventilados. |
+| Lluvia | Llevar paraguas y evitar caminar por zonas inundadas. |
+| Tormenta | Permanecer en espacios cerrados y evitar actividades al aire libre. |
+| Índice UV ≥ 3 | Utilizar protector solar, gafas con protección UV y buscar sombra. |
+
+Los consejos relacionados con el índice UV son adicionales a los de la condición climática, permitiendo presentar entre cinco y ocho recomendaciones preventivas.
+
+## 11. Tecnologías utilizadas
+
+| Tecnología | Utilización |
+| :--- | :--- |
+| Flutter | Desarrollo de la aplicación móvil y sus interfaces. |
+| Dart | Implementación de la lógica y funcionalidades. |
+| Open-Meteo API | Obtención de la temperatura, condición meteorológica e índice UV. |
+| Geolocator | Obtención de la ubicación y gestión de permisos. |
+| HTTP | Realización de peticiones a la API meteorológica. |
+| Flutter Test | Ejecución de pruebas automatizadas. |
+| Git y GitHub | Control de versiones y desarrollo colaborativo. |
+| Visual Studio Code | Desarrollo del código fuente. |
+| Android Studio | Herramientas de compilación para Android y generación del APK. |
+
+### 11.1. Integración tecnológica
+
+Climood utiliza la geolocalización del dispositivo para obtener la latitud y longitud del usuario. Estas coordenadas se envían a la API Open-Meteo, la cual devuelve los datos meteorológicos en formato JSON.
+
+La aplicación procesa estos datos mediante reglas de negocio propias para generar actividades recreativas y consejos preventivos.
+
+**API utilizada:** https://open-meteo.com/
+
+La API no requiere una clave de acceso para el uso realizado en este proyecto. La ubicación se utiliza para consultar las condiciones meteorológicas y no se almacena de forma persistente en la aplicación.
+
+## 12. Arquitectura de la aplicación
+
+Climood utiliza una arquitectura basada en la separación de responsabilidades, organizando el código en interfaces, servicios, modelos, datos y lógica de negocio. Esta estructura facilita la comprensión, mantenimiento y validación de la aplicación.
+
+### 12.1. Organización del proyecto
+
+| Carpeta o archivo | Responsabilidad |
+| :--- | :--- |
+| `models/` | Representación y validación de los datos meteorológicos. |
+| `services/` | Obtención de la ubicación y comunicación con la API. |
+| `logic/` | Clasificación climática y generación de recomendaciones. |
+| `data/` | Listados de actividades recreativas. |
+| `screens/` | Interfaces de Inicio, Actividades y Consejos. |
+| `theme/` | Definición de los colores de la aplicación. |
+| `main.dart` | Gestión del estado, navegación e integración de los componentes. |
+| `test/` | Pruebas automatizadas de la lógica y validación de datos. |
+
+### 12.2. Diagrama de arquitectura
+
+El diagrama representa la comunicación entre los componentes de Climood, desde la obtención de la ubicación hasta la presentación de las recomendaciones al usuario.
+
+```mermaid
+flowchart TD
+    A[GPS del dispositivo] --> B[LocationService]
+    B --> C[WeatherService]
+    C -->|Solicitud HTTP| D[Open-Meteo API]
+    D -->|Respuesta JSON| C
+    C --> E[Modelo Weather]
+    E --> F[main.dart - Gestión del estado]
+    F --> G[Pantalla Inicio]
+    F --> H[Pantalla Actividades]
+    F --> I[Pantalla Consejos]
+    G --> J[RecommendationLogic]
+    H --> J
+    I --> J
+    J --> K[ActivitiesData]
+```
+
+### 12.3. Gestión del estado y navegación
+
+Se utiliza `StatefulWidget` junto con `setState()` para gestionar los datos meteorológicos, los estados de carga, los errores y la pantalla seleccionada.
+
+La navegación se realiza mediante `BottomNavigationBar`, permitiendo acceder a las tres pantallas sin realizar una nueva consulta a la API cada vez que se cambia de pantalla.
+
+## 13. Decisiones técnicas
+
+Durante el desarrollo se analizaron diferentes alternativas para seleccionar las soluciones más adecuadas a las necesidades del proyecto.
+
+| Decisión | Alternativas | Elección y justificación | Consecuencia |
+| :--- | :--- | :--- | :--- |
+| Obtención de la ubicación | Ingreso manual de ciudad o geolocalización automática. | Geolocalización automática para facilitar la consulta del clima sin ingresar información manualmente. | Requiere permisos de ubicación. |
+| Generación de recomendaciones | Inteligencia artificial o reglas de negocio propias. | Reglas propias para obtener resultados predecibles, comprensibles y fáciles de validar. | Las recomendaciones se limitan a las condiciones y actividades definidas. |
+| Almacenamiento de actividades | Base de datos o listados dentro de la aplicación. | Listados dentro de la aplicación, debido a que no se necesita registrar ni modificar actividades desde la interfaz. | Para incorporar nuevas actividades se requiere modificar el código. |
+
+## 14. Instalación y ejecución
+
+### 14.1. Requisitos previos
+
+- Flutter SDK.
+- Android SDK.
+- Git.
+- Dispositivo Android físico o emulador.
+- Conexión a Internet.
+
+### 14.2. Instalación del proyecto
+
+Clonar el repositorio:
+
+```bash
+git clone https://github.com/josselynreyes-ux/REPASO-PARA-LA-PRUEBA.git
+```
+
+Ingresar a la carpeta del proyecto:
+
+```bash
+cd REPASO-PARA-LA-PRUEBA/climood
+```
+
+Instalar las dependencias:
+
+```bash
+flutter pub get
+```
+
+Ejecutar la aplicación:
+
+```bash
+flutter run
+```
+
+### 14.3. Generación del APK
+
+Para generar el archivo instalable de Android, ejecutar:
+
+```bash
+flutter build apk --release
+```
+
+El archivo generado se encuentra en:
+
+```text
+build/app/outputs/flutter-apk/app-release.apk
+```
+
+## 15. Validación y pruebas
+
+Se realizaron cinco pruebas automatizadas mediante Flutter Test, con el propósito de verificar el funcionamiento de las reglas de negocio y la validación de los datos meteorológicos.
+
+### 15.1. Registro de pruebas
+
+| N.º | Tipo | Datos de entrada | Resultado esperado | Resultado observado | Correcciones |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | Normal | Temperatura: 12 °C, código: 3, UV: 0. | Clasificación de clima frío y recomendación de ropa abrigada. | Resultado esperado obtenido. | No requeridas. |
+| 2 | Normal | Temperatura: 20 °C, código: 0, UV: 5. | Clasificación de clima agradable y recomendación de protector solar. | Resultado esperado obtenido. | No requeridas. |
+| 3 | Normal | Temperatura: 28 °C, código: 61, UV: 1. | Prioridad de la lluvia sobre la temperatura y recomendación de actividades para clima lluvioso. | Resultado esperado obtenido. | No requeridas. |
+| 4 | Error | Datos meteorológicos sin índice UV. | Rechazar los datos incompletos mediante una excepción. | Excepción generada correctamente. | No requeridas. |
+| 5 | Error | Índice UV negativo (-3). | Rechazar los datos inválidos mediante una excepción. | Excepción generada correctamente. | No requeridas. |
+
+### 15.2. Ejecución de pruebas
+
+Las pruebas se encuentran en el archivo `test/recommendation_test.dart` y se ejecutan mediante el comando:
+
+```bash
+flutter test
+```
+
+**Resultado:** las cinco pruebas automatizadas se ejecutaron satisfactoriamente.
+
+### 15.3. Validación en dispositivo físico
+
+La aplicación fue probada en un dispositivo Android físico. Se generó e instaló el APK actualizado, comprobando su funcionamiento fuera del entorno de desarrollo.
+
